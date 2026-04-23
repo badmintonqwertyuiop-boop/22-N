@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🎮 全能工具箱｜B站加大版 🎮</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:linear-gradient(135deg,#0a0a0a,#1a1a2e);color:#fff;font-family:-apple-system,sans-serif;padding:8px;padding-top:55px;min-height:100vh;}
+.top-bar{position:fixed;top:0;left:0;right:0;background:rgba(0,0,0,0.95);backdrop-filter:blur(12px);padding:6px;display:flex;justify-content:center;gap:4px;flex-wrap:wrap;z-index:100;}
+.top-btn{padding:4px 8px;font-size:0.55rem;border:none;border-radius:20px;background:#667eea;color:#fff;font-weight:bold;cursor:pointer;}
+.container{max-width:100%;margin:0 auto;}
+.mode-content{display:none;}
+.mode-content.active{display:block;}
+.card{background:rgba(255,255,255,0.08);border-radius:16px;padding:10px;margin-bottom:10px;}
+.card h3{font-size:0.85rem;margin-bottom:8px;border-left:3px solid #ffd700;padding-left:8px;}
+.btn{background:#667eea;border:none;padding:4px 8px;border-radius:20px;color:#fff;font-weight:bold;cursor:pointer;margin:2px;font-size:0.6rem;}
+.btn-gold{background:#ffd700;color:#1a1a2e;}
+.input{background:rgba(255,255,255,0.15);border:none;padding:4px 8px;border-radius:20px;color:#fff;margin:2px;font-size:0.6rem;width:100%;}
+.flex{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.result{margin-top:6px;padding:6px;background:rgba(0,0,0,0.3);border-radius:10px;font-size:0.65rem;}
+.game-canvas{background:#222;border-radius:12px;display:block;margin:0 auto;}
+.chat-area{height:200px;overflow-y:auto;background:rgba(0,0,0,0.3);border-radius:12px;padding:8px;margin-bottom:8px;font-size:0.65rem;}
+.bili-iframe{width:100%;height:550px;border:none;border-radius:12px;background:#fff;}
+@media (max-width:600px){.top-btn{padding:3px 5px;font-size:0.5rem;}.bili-iframe{height:450px;}}
+</style>
+</head>
+<body>
+<div class="top-bar">
+<button class="top-btn" id="pingpongBtn">🏓乒乓球</button>
+<button class="top-btn" id="reactionBtn">⚡反應速度</button>
+<button class="top-btn" id="tttBtn">❌⭕井字</button>
+<button class="top-btn" id="snakeBtn">🐍貪吃蛇</button>
+<button class="top-btn" id="whackBtn">🐭打地鼠</button>
+<button class="top-btn" id="biliBtn">🎬B站</button>
+<button class="top-btn" id="baiduBtn">🔍百度</button>
+<button class="top-btn" id="wikiBtn">📖維基</button>
+<button class="top-btn" id="transBtn">🌐翻譯</button>
+<button class="top-btn" id="foodBtn">🍔美食</button>
+<button class="top-btn" id="aiBtn">🤖AI</button>
+</div>
+<div class="container">
+<!-- 乒乓球 -->
+<div class="mode-content" id="pingpongContent">
+<div class="card"><h3>🏓 乒乓球（雙人）</h3><canvas id="pingpongCanvas" width="300" height="200" class="game-canvas"></canvas><div class="flex" style="justify-content:space-between"><span>左:<span id="leftScore">0</span></span><span>右:<span id="rightScore">0</span></span></div><div class="result">👉 左右手指分別拖曳板子 👈</div><button class="btn" id="pingpongReset">重來</button></div></div>
+<!-- 反應速度 -->
+<div class="mode-content" id="reactionContent">
+<div class="card"><h3>⚡ 反應速度測試</h3><div id="reactionBox" style="width:100%;height:150px;background:#e74c3c;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;">點擊開始</div><div class="result" id="reactionResult"></div></div></div>
+<!-- 井字遊戲 -->
+<div class="mode-content" id="tttContent">
+<div class="card"><h3>❌⭕ 井字遊戲</h3><div id="ticTacToe" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:200px;margin:0 auto;"></div><div class="result" id="tttResult"></div><button class="btn" id="tttReset">重置</button></div></div>
+<!-- 貪吃蛇 -->
+<div class="mode-content" id="snakeContent">
+<div class="card"><h3>🐍 貪吃蛇</h3><canvas id="snakeCanvas" width="200" height="200" class="game-canvas"></canvas><div>得分:<span id="snakeScore">0</span></div><button class="btn" id="snakeResetBtn">重來</button><div class="result">⬆️⬇️⬅️➡️ 方向鍵控制</div></div></div>
+<!-- 打地鼠 -->
+<div class="mode-content" id="whackContent">
+<div class="card"><h3>🐭 打地鼠</h3><canvas id="whackCanvas" width="200" height="200" class="game-canvas"></canvas><div>得分:<span id="whackScore">0</span></div><button class="btn" id="whackResetBtn">重來</button></div></div>
+<!-- B站（加大畫面） -->
+<div class="mode-content" id="biliContent"><div class="card"><h3>🎬 B站搜尋</h3><div class="flex"><input class="input" id="biliKeyword" placeholder="輸入關鍵字" value="魔方教學"><button class="btn" id="searchBiliBtn">🔍搜尋</button></div><iframe id="biliIframe" class="bili-iframe" src="https://search.bilibili.com/all?keyword=%E9%AD%94%E6%96%B9%E6%95%99%E5%AD%A6"></iframe><div class="result">✅ 搜尋結果頁面，點擊影片會在新分頁開啟</div></div></div>
+<!-- 百度 -->
+<div class="mode-content" id="baiduContent"><div class="card"><h3>🔍 百度</h3><div class="flex"><input class="input" id="baiduKeyword" placeholder="關鍵字" value="魔方"><button class="btn" id="baiduSearchBtn">🔍搜尋</button></div><iframe id="baiduIframe" class="bili-iframe" src="https://m.baidu.com/s?word=魔方"></iframe></div></div>
+<!-- 維基百科 -->
+<div class="mode-content" id="wikiContent"><div class="card"><h3>📖 維基百科</h3><div class="flex"><input class="input" id="wikiKeyword" placeholder="搜尋條目" value="魔方"><button class="btn" id="wikiSearchBtn">🔍搜尋</button></div><iframe id="wikiIframe" class="bili-iframe" src="https://zh.m.wikipedia.org/wiki/%E9%AD%94%E6%96%B9"></iframe></div></div>
+<!-- 翻譯 -->
+<div class="mode-content" id="transContent"><div class="card"><h3>🌐 翻譯工具</h3><div class="flex"><select id="transFrom" class="input"><option value="zh">中文</option><option value="en">英文</option></select><span>→</span><select id="transTo" class="input"><option value="en">英文</option><option value="zh">中文</option></select></div><textarea id="transInput" rows="2" class="input" placeholder="輸入文字..."></textarea><button class="btn btn-gold" id="transBtnGo">翻譯</button><div id="transResult" class="result"></div></div></div>
+<!-- 美食 -->
+<div class="mode-content" id="foodContent"><div class="card"><h3>🍔 美食推薦</h3><div class="flex"><button class="btn btn-gold" id="foodRandomBtn">🎲隨機</button><button class="btn" id="foodBreakfastBtn">🍳早餐</button><button class="btn" id="foodLunchBtn">🍱午餐</button><button class="btn" id="foodDinnerBtn">🍲晚餐</button><button class="btn" id="foodDessertBtn">🍰甜點</button><button class="btn" id="foodDrinkBtn">🥤飲料</button></div><div class="result" id="foodResult">點擊按鈕</div></div></div>
+<!-- AI -->
+<div class="mode-content" id="aiContent"><div class="card"><h3>🤖 AI 助手</h3><div id="chatMessages" class="chat-area"></div><div class="flex"><input class="input" id="chatInput" placeholder="問任何問題..."><button class="btn" id="sendChatBtn">發送</button></div></div></div>
+</div>
+<script>
+const modes=['pingpong','reaction','ttt','snake','whack','bili','baidu','wiki','trans','food','ai'];modes.forEach(m=>{document.getElementById(`${m}Btn`).onclick=()=>{document.querySelectorAll('.mode-content').forEach(el=>el.classList.remove('active'));document.getElementById(`${m}Content`).classList.add('active');};});document.getElementById('pingpongContent').classList.add('active');
+// 乒乓球
+(function(){let c=document.getElementById('pingpongCanvas');if(!c)return;let ctx=c.getContext('2d');let bx=150,by=100,bdx=2,bdy=2,lp=80,rp=80,ls=0,rs=0;function draw(){ctx.fillStyle='#222';ctx.fillRect(0,0,300,200);ctx.fillStyle='#fff';ctx.fillRect(10,lp,10,40);ctx.fillRect(280,rp,10,40);ctx.fillStyle='#f00';ctx.fillRect(bx-5,by-5,10,10);ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.fillText(ls,50,20);ctx.fillText(rs,250,20);}function move(){bx+=bdx;by+=bdy;if(by<0||by>190)bdy=-bdy;if(bx<20&&bx>10&&by>lp&&by<lp+40)bdx=-bdx;if(bx>280&&bx<290&&by>rp&&by<rp+40)bdx=-bdx;if(bx<0){rs++;bx=150;by=100;bdx=2;bdy=2;}if(bx>300){ls++;bx=150;by=100;bdx=-2;bdy=2;}document.getElementById('leftScore').innerHTML=ls;document.getElementById('rightScore').innerHTML=rs;draw();}let gameInt=setInterval(move,30);c.addEventListener('touchmove',e=>{e.preventDefault();let rect=c.getBoundingClientRect();let y1=e.touches[0].clientY-rect.top-20;let y2=e.touches[1]?e.touches[1].clientY-rect.top-20:null;if(y1)lp=Math.min(160,Math.max(0,y1));if(y2)rp=Math.min(160,Math.max(0,y2));});document.getElementById('pingpongReset').onclick=()=>{ls=0;rs=0;bx=150;by=100;bdx=2;bdy=2;lp=80;rp=80;draw();};draw();})();
+// 反應速度
+(function(){let waiting=false;let box=document.getElementById('reactionBox');box.onclick=()=>{if(!waiting){box.style.background='#2ed573';box.innerHTML='等待變色...';waiting=true;setTimeout(()=>{let start=Date.now();box.style.background='#ffd700';box.innerHTML='點擊！';box.onclick=()=>{let time=Date.now()-start;document.getElementById('reactionResult').innerHTML=`反應時間: ${time}ms`;box.style.background='#e74c3c';box.innerHTML='點擊開始';waiting=false;};},Math.random()*3000+1000);}};})();
+// 井字遊戲
+(function(){let b=['','','','','','','','',''],t='X';function cw(){let l=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(let li of l){if(b[li[0]]&&b[li[0]]===b[li[1]]&&b[li[1]]===b[li[2]])return b[li[0]];}return null;}function re(){let d=document.getElementById('ticTacToe');if(!d)return;d.innerHTML='';for(let i=0;i<9;i++){let btn=document.createElement('button');btn.className='btn';btn.textContent=b[i];btn.onclick=()=>{if(b[i]===''){b[i]=t;t=t==='X'?'O':'X';re();}};d.appendChild(btn);}let w=cw();if(w)document.getElementById('tttResult').innerHTML=`${w}獲勝！`;else if(b.every(c=>c!==''))document.getElementById('tttResult').innerHTML='平手！';else document.getElementById('tttResult').innerHTML=`輪到${t}`;}document.getElementById('tttReset').onclick=()=>{b=['','','','','','','','',''];t='X';re();};re();})();
+// 貪吃蛇
+(function(){let c=document.getElementById('snakeCanvas');if(!c)return;let ctx=c.getContext('2d');let s=[[10,10]],d=[1,0],f=[15,15],sc=0;function draw(){ctx.fillStyle='#222';ctx.fillRect(0,0,200,200);ctx.fillStyle='#0f0';s.forEach(p=>ctx.fillRect(p[0]*10,p[1]*10,9,9));ctx.fillStyle='#f00';ctx.fillRect(f[0]*10,f[1]*10,9,9);document.getElementById('snakeScore').innerHTML=sc;}function move(){let h=[s[0][0]+d[0],s[0][1]+d[1]];if(h[0]===f[0]&&h[1]===f[1]){sc++;s.unshift(h);f=[Math.floor(Math.random()*20),Math.floor(Math.random()*20)];}else{s.unshift(h);s.pop();}draw();}let gameInt=setInterval(move,200);document.getElementById('snakeResetBtn').onclick=()=>{s=[[10,10]];d=[1,0];sc=0;draw();};window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&d[1]!==1)d=[0,-1];else if(e.key==='ArrowDown'&&d[1]!==-1)d=[0,1];else if(e.key==='ArrowLeft'&&d[0]!==1)d=[-1,0];else if(e.key==='ArrowRight'&&d[0]!==-1)d=[1,0];});draw();})();
+// 打地鼠
+(function(){let c=document.getElementById('whackCanvas');if(!c)return;let ctx=c.getContext('2d');let sc=0,ac=-1;function draw(){ctx.fillStyle='#222';ctx.fillRect(0,0,200,200);for(let i=0;i<9;i++){ctx.fillStyle=i===ac?'#f00':'#666';ctx.fillRect((i%3)*66,Math.floor(i/3)*66,64,64);}}setInterval(()=>{ac=Math.floor(Math.random()*9);draw();},800);c.onclick=(e)=>{let rect=c.getBoundingClientRect();let x=Math.floor((e.clientX-rect.left)/66);let y=Math.floor((e.clientY-rect.top)/66);let idx=y*3+x;if(idx===ac){sc++;document.getElementById('whackScore').innerHTML=sc;ac=-1;draw();}};c.ontouchstart=(e)=>{e.preventDefault();let rect=c.getBoundingClientRect();let t=e.touches[0];let x=Math.floor((t.clientX-rect.left)/66);let y=Math.floor((t.clientY-rect.top)/66);let idx=y*3+x;if(idx===ac){sc++;document.getElementById('whackScore').innerHTML=sc;ac=-1;draw();}};document.getElementById('whackResetBtn').onclick=()=>{sc=0;document.getElementById('whackScore').innerHTML=0;};draw();})();
+// B站
+document.getElementById('searchBiliBtn').onclick=()=>{let kw=document.getElementById('biliKeyword').value;document.getElementById('biliIframe').src=`https://search.bilibili.com/all?keyword=${encodeURIComponent(kw)}`;};
+// 百度
+document.getElementById('baiduSearchBtn').onclick=()=>{let kw=document.getElementById('baiduKeyword').value;document.getElementById('baiduIframe').src=`https://m.baidu.com/s?word=${encodeURIComponent(kw)}`;};
+// 維基
+document.getElementById('wikiSearchBtn').onclick=()=>{let kw=document.getElementById('wikiKeyword').value;document.getElementById('wikiIframe').src=`https://zh.m.wikipedia.org/wiki/${encodeURIComponent(kw)}`;};
+// 翻譯
+document.getElementById('transBtnGo').onclick=async()=>{let t=document.getElementById('transInput').value;let f=document.getElementById('transFrom').value;let to=document.getElementById('transTo').value;if(!t){document.getElementById('transResult').innerHTML='請輸入文字';return;}document.getElementById('transResult').innerHTML='翻譯中...';try{let url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=${f}|${to}`;let r=await fetch(url);let d=await r.json();document.getElementById('transResult').innerHTML=`📝 ${d.responseData.translatedText}`;}catch(e){document.getElementById('transResult').innerHTML='翻譯失敗';}};
+// 美食
+const foods={random:['🍔漢堡','🍕披薩','🍜拉麵','🍚排骨飯','🥟水餃','🍣壽司','🍗炸雞','🌮墨西哥捲','🥗沙拉','🍲火鍋'],breakfast:['🥛豆漿蛋餅','🍞吐司','🥐可頌','🥣燕麥粥'],lunch:['🍱便當','🍜牛肉麵','🍛咖哩飯','🥪三明治'],dinner:['🍲火鍋','🍣日式定食','🥩牛排','🍝義大利麵'],dessert:['🍰蛋糕','🍦冰淇淋','🍩甜甜圈','🧁馬卡龍'],drink:['🥤珍珠奶茶','☕咖啡','🧃果汁','🥛鮮奶']};
+document.getElementById('foodRandomBtn').onclick=()=>{let f=foods.random;document.getElementById('foodResult').innerHTML=f[Math.floor(Math.random()*f.length)];};
+document.getElementById('foodBreakfastBtn').onclick=()=>{let f=foods.breakfast;document.getElementById('foodResult').innerHTML=`🍳 ${f[Math.floor(Math.random()*f.length)]}`;};
+document.getElementById('foodLunchBtn').onclick=()=>{let f=foods.lunch;document.getElementById('foodResult').innerHTML=`🍽️ ${f[Math.floor(Math.random()*f.length)]}`;};
+document.getElementById('foodDinnerBtn').onclick=()=>{let f=foods.dinner;document.getElementById('foodResult').innerHTML=`🍽️ ${f[Math.floor(Math.random()*f.length)]}`;};
+document.getElementById('foodDessertBtn').onclick=()=>{let f=foods.dessert;document.getElementById('foodResult').innerHT､ ．＇ML=`🍰 ${f[Math.floor(Math.random()*f.length)]}`;};
+document.getElementById('foodDrinkBtn').onclick=()=>{let f=foods.drink;document.getElementById('foodResult').innerHTML=`🥤 ${f[Math.floor(Math.random()*f.length)]}`;};
+// AI
+let chatDiv=document.getElementById('chatMessages');
+function addMsg(s,t,u=false){let d=document.createElement('div');d.style.margin='4px 0';d.style.textAlign=u?'right':'left';d.style.color=u?'#ffd700':'#fff';d.innerHTML=`<strong>${s}:</strong> ${t}`;chatDiv.appendChild(d);chatDiv.scrollTop=chatDiv.scrollHeight;}
+function smartAI(q){let ql=q.toLowerCase();let mm=q.match(/(\d+)\s*([\+\-\*\/x÷])\s*(\d+)/);if(mm){let a=parseFloat(mm[1]),b=parseFloat(mm[3]),op=mm[2];if(op==='+')return `${a}+${b}=${a+b}`;if(op==='-')return `${a}-${b}=${a-b}`;if(op==='*'||op==='x')return `${a}×${b}=${a*b}`;if(op==='/')return b!==0?`${a}÷${b}=${(a/b).toFixed(2)}`:'除數不能為0';}
+if(ql.includes('現在幾點'))return `現在時間：${new Date().toLocaleTimeString()}`;
+if(ql.includes('你好'))return '你好！我是AI助手！';
+return `關於「${q}」，可問我數學、時間等！`;}
+document.getElementById('sendChatBtn').onclick=()=>{let inp=document.getElementById('chatInput');let q=inp.value.trim();if(q){addMsg('你',q,true);inp.value='';setTimeout(()=>{addMsg('AI',smartAI(q));},100);}};
+addMsg('AI','你好！可問數學、時間等');
+</script>
+</body>
+</html>
